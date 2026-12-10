@@ -137,7 +137,7 @@ panes remain available across terminal sessions.
 **Version Managers**
 
 - `nvm` - Node.js version management
-- Current Node.js LTS - Installed and selected automatically through NVM
+- Current Node.js LTS - Installed and selected automatically through NVM. Shells put the default version on PATH directly and load `nvm` itself on its first call, which keeps zsh startup fast
 - `uv` - Fast Python package installer & version manager
 - `bun` - JS runtime for tools/scripts
 
@@ -169,7 +169,7 @@ panes remain available across terminal sessions.
 
 **40+ Aliases** including:
 
-- Modern CLI shortcuts (`ls` -> `eza`, `cat` -> `bat`, `cd` -> `zoxide`)
+- Modern CLI shortcuts (`ls` -> `eza`, `cat` -> `bat`, `cd` -> `zoxide`, `python` -> `python3`), for a person at a terminal only. Coding agents source `.zshrc` too, and these aliases break the POSIX flags they pass, so agent shells (`CLAUDECODE` or `AI_AGENT` set, or no TTY) get the standard commands. Run `type ls` in an agent shell to check.
 - Git shortcuts (`gs`, `ga`, `gc`, `gp`, `gl`, `glog`)
 - Python helpers (`venv`, `activate`, `pyclean`)
 - Node shortcuts (`nr`, `nrd`, `nrb`)
