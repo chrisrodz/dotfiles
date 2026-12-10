@@ -1,18 +1,28 @@
 # ===== Modern CLI Replacements =====
-if command -v eza &> /dev/null; then
-  alias ls="eza --icons"
-  alias ll="eza -lh --icons --git"
-  alias la="eza -lah --icons --git"
-  alias lt="eza --tree --icons --git-ignore"
-fi
+# Humans at a terminal only (DOTFILES_HUMAN_TTY, set in .zshrc). These replace
+# commands that agents and scripts call with POSIX flags: `ls -t` and `ls dir/`
+# fail under eza, and cd -> z can jump to a different directory when the
+# target does not exist.
+if (( ${DOTFILES_HUMAN_TTY:-0} )); then
+  if command -v eza &> /dev/null; then
+    alias ls="eza --icons"
+    alias ll="eza -lh --icons --git"
+    alias la="eza -lah --icons --git"
+    alias lt="eza --tree --icons --git-ignore"
+  fi
 
-if command -v bat &> /dev/null; then
-  alias cat="bat --style=plain"
-  alias ccat="bat"  # colored cat
-fi
+  if command -v bat &> /dev/null; then
+    alias cat="bat --style=plain"
+    alias ccat="bat"  # colored cat
+  fi
 
-if command -v zoxide &> /dev/null; then
-  alias cd="z"
+  if (( $+functions[z] )); then
+    alias cd="z"
+  fi
+
+  # Shadow real executables: inside a uv venv (no pip module) `pip` fails.
+  alias python="python3"
+  alias pip="python3 -m pip"
 fi
 
 # ===== Git Shortcuts =====
@@ -30,8 +40,6 @@ alias glog="git log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset
 
 # ===== Python Development =====
 alias py="python3"
-alias python="python3"
-alias pip="python3 -m pip"
 alias venv="python3 -m venv venv"
 alias activate="source venv/bin/activate"
 alias pyclean="find . -type f -name '*.py[co]' -delete -o -type d -name __pycache__ -delete"

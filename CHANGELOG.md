@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Made zsh safe and fast for coding agents. Aliases that replace standard commands (`ls` -> `eza`, `cat` -> `bat`, `cd` -> `z`, `python`, `pip`) and the zoxide hook now load only for a person at a terminal; agent shells failed on flags like `ls -t` and `ls dir/`. Shells put the default Node version on PATH and load `nvm` lazily, cutting interactive startup from about 390 ms to about 60 ms. Completions in `~/.local/share/zsh/site-functions` load through `fpath`.
 - Trimmed `AGENTS.md` (149 to 92 lines): removed generic scaffolding models already follow, made the docs rule conditional, and added scope-and-completion rules (stop when done, no unrequested additions, ideas-then-stop, final report shape).
 - Removed the `ai/` directory (skills, slash commands, helper scripts, Codex config, docs) and `claude/CLAUDE.md`. Skills moved to https://github.com/chrisrodz/skills (own skills in the README, third-party catalog in `REFERENCES.md`); bootstrap no longer installs skills or links commands. `AGENTS.md` is the single source of truth, linked to `~/.codex/AGENTS.md` and `~/.claude/CLAUDE.md`.
 - Added the `i-have-adhd` skill for action-first, low-friction agent output.
